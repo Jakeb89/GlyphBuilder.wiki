@@ -1,14 +1,3 @@
-# Quick Links
-
-This is the home of the GlyphBuilder documentation, as well as the Getting Started page. You'll find the 'Getting Started' stuff below, but if you're just looking for a particular bit of info, one of these pages might hold what you're looking for:
-
-* Creating a GlyphBuilder
-* Defining a SymbolType
-* Adding Symbols to your GlyphBuilder
-* Preparing input text for your GlyphBuilder
-* Building Glyphs with your GlyphBuilder
-* Rendering Glyphs with your GlyphBuilder
-
 # Getting Started
 
 GlyphBuilder is a library for setting up a GlyphBuilder in order to render complex artificial languages. This page will take you through your first steps in setting up the library for use, as well as setting up an example GlyphBuilder complete with two SymbolTypes, a few Symbols, preparing your text, building Glyphs, and rendering those Glyphs.
@@ -107,7 +96,7 @@ Let's define a Minor symbolType now:
 
 Much like the Major SymbolType, the Minor SymbolType's drawLogic definition sets up our data struct if the index was 0. If this is a bounds request, it adjusts the bounds based upon how far the edges of the symbol will extend in each direction. If it's not a bounds request, we draw the actual symbol. Unlike the Major SymbolType, Minor symbols will draw over the last major symbol. We'll use them a bit like accents.
 
-## Adding Symbols to a GlyphBuilder
+## Defining Symbols
 
 Now that we have our two SymbolTypes set up, let's actually add symbols. These can be characters, accents, decorations, or even just positional adjustments if you provide them an empty sprite.
 
@@ -125,7 +114,7 @@ Our little fantasy alphabet treats the letters a, e, i, o, u, and y as if they w
 
 At this point, if we give our GlyphBuilder one of those letters, it'll know which SymbolType it is, and what rendering logic to use as a result.
 
-## Preparing Input Text for your GlyphBuilder
+## Preparing Input Text
 
 Our GlyphBuilder is fully set up at this point. Now we just need to give it the text we want rendered. But that text needs to be prepared in a specific way - each glyph (word) we want to render needs to be an array of strings corresponding to the symbols (letters) in it. Keep in mind that your text preparation may look very different from this, but the overall result should be that each glyph requires an array of strings.
 
@@ -142,7 +131,7 @@ Our GlyphBuilder is fully set up at this point. Now we just need to give it the 
 
 Here we've started with some classic Lorem Ipsum in the 'lorem' variable. We make it lowercase, then split into an array of word strings. For each of these words, we create an array of character strings, meaning at the end we have an array of arrays of characters. Which is just a fancy way of saying that we have an array of glyph arrays. And each glyph array has a series of symbol strings in it.
 
-## Building Glyphs with your GlyphBuilder
+## Building Glyphs
 
 Let's feed those glyphs into the GlyphBuilder. There's no sense in doing this every time we want to render the glyphs, so we can just get it done once (or whenever the source text changes, if that's something that occurs in your use case.)
 
@@ -155,7 +144,7 @@ We iterate through our array of input text arrays, filling up our array of finis
 
 Just like with your GlyphBuilder, make sure you call `.destroy()` on your Glyphs when you're done with them!
 
-## Rendering Glyphs with your GlyphBuilder
+## Rendering Glyphs
 
 When you call a Glyph's .render() function, it will return a surface holding the now rendered glyph. As long as nothing about that Glyph changes, we can keep calling .render(), but it won't have to re-render that surface, saving quite a bit on render time. Since each glyph is comparable to a word, you'll still need to iterate through them, making use of their dimensions to properly space them out. That, or you could use something like JujuAdam's Scribble library to conveniently line them up without getting your hands dirty with the gritty positioning specifics.
 
