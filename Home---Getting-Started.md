@@ -125,7 +125,7 @@ Our little fantasy alphabet treats the letters a, e, i, o, u, and y as if they w
 
 At this point, if we give our GlyphBuilder one of those letters, it'll know which SymbolType it is, and what rendering logic to use as a result.
 
-#Preparing Input Text for your GlyphBuilder
+## Preparing Input Text for your GlyphBuilder
 
 Our GlyphBuilder is fully set up at this point. Now we just need to give it the text we want rendered. But that text needs to be prepared in a specific way - each glyph (word) we want to render needs to be an array of strings corresponding to the symbols (letters) in it. Keep in mind that your text preparation may look very different from this, but the overall result should be that each glyph requires an array of strings.
 
